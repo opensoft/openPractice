@@ -59,6 +59,9 @@ make bootstrap
 where that loses no commit, says why where it does not, and runs the
 validators. `make validate` runs the same checks CI does.
 
+Releases are `v*` tags on this root. They pin one commit of each leg. See
+[RELEASING.md](RELEASING.md).
+
 ## The three legs
 
 | role | repository | path | holds |

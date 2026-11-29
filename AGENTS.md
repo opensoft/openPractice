@@ -55,4 +55,5 @@ governed implementation establishes them.
 
 - `spec/` (`opensoft/openPractice-spec`): `ideation/`, `openspec/` (OpenSpec changes and canonical specs), and Speckit feature directories `specs/NNN-*`.
 - `code/` (`opensoft/openPractice-code`): the implementation and its tests. The Frappe application `open_practice` has not been created yet.
+- Releases are `vX.Y.Z[-pre]` tags on this root only, never on a leg. To cut one, follow `RELEASING.md`, which uses `scripts/release.py`. Tag and push only when a human asks.
 - Run `make bootstrap` and `make validate` from this assembly root. Feature worktrees live under `worktrees/<NNN-feature>/{spec,code}/` and are never committed.

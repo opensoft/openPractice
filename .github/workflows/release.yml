@@ -1,0 +1,79 @@
+name: release
+
+# A release is a tag `vMAJOR.MINOR.PATCH[-PRERELEASE]` on this ASSEMBLY ROOT.
+# The tag names one root commit, and that commit's gitlinks name one commit of
+# each leg; nothing is tagged in the legs. This workflow refuses a tag that is
+# not on `main` or whose legs are out of lockstep, then publishes a GitHub
+# release with generated notes and a full-source tarball (root + both legs).
+# See RELEASING.md. This file is the project's own: it has no row in
+# contracts/shape-pin.yaml and names no leg by `@<sha>`.
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+
+      # Full history in the legs too: the notes log each leg from the previous
+      # release's pin to this one. The legs are public; a private leg needs
+      # SHAPE_LEGS_TOKEN (contents:read), the same secret `validate` reads.
+      - name: fetch the legs
+        env:
+          SHAPE_LEGS_TOKEN: ${{ secrets.SHAPE_LEGS_TOKEN }}
+        run: |
+          git fetch --force origin "+refs/tags/*:refs/tags/*" "+refs/heads/main:refs/remotes/origin/main"
+          if [ -n "$SHAPE_LEGS_TOKEN" ]; then
+            git -c "url.https://x-access-token:${SHAPE_LEGS_TOKEN}@github.com/.insteadOf=https://github.com/" \
+              submodule update --init --recursive
+          else
+            git submodule update --init --recursive
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: release gate
+        run: |
+          python3 scripts/validate-repository-naming.py --project project.yaml
+          python3 scripts/validate-manifest.py
+          python3 scripts/validate-pins.py
+          python3 scripts/release.py check "$GITHUB_REF_NAME"
+
+      - name: notes and bundle
+        run: |
+          python3 scripts/release.py notes "$GITHUB_REF_NAME" -o dist-notes.md
+          python3 scripts/release.py bundle "$GITHUB_REF_NAME" -d dist
+          cat dist-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; *) flags+=(--latest) ;; esac
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file dist-notes.md "${flags[@]}"
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "openPractice $GITHUB_REF_NAME" \
+              --notes-file dist-notes.md --verify-tag "${flags[@]}"
+          fi
