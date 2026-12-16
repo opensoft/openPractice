@@ -5,11 +5,13 @@ scheduling, billing, and revenue-cycle platform.
 
 ## Status
 
-This repository is now the assembly root of the openPractice Triad. The
-specifications live in the spec leg (`spec/`); the Frappe application
-`open_practice`, the planned application/package name, has not been started and
-will live in the code leg (`code/`). The practice-management data model has not
-yet been implemented.
+This assembly pairs [openPractice v0.1.1](https://github.com/opensoft/openPractice-code/releases/tag/v0.1.1)
+with the [practice foundation specification](spec/openspec/changes/define-mvp-practice-foundation/).
+The release supports a private Frappe installation and configured clinical
+facts exchange. Public signup, outbound email and live claims submission
+remain disabled in the production baseline. The release notes identify the
+source commit and image digest. The assembly pins record the source and
+specification together. A pin update does not deploy the application.
 
 ## Product boundary
 
