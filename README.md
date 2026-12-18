@@ -5,7 +5,7 @@ scheduling, billing, and revenue-cycle platform.
 
 ## Status
 
-This assembly pins the [v0.2.0 Practice MVP candidate](spec/releases/v0.2.0.md)
+This assembly pins the [v0.2.0 Practice MVP candidate](https://github.com/opensoft/openPractice-spec/blob/6ec2ed171d51e2d59a2f3d7f6bc8bdc957c7e9b9/releases/v0.2.0.md)
 for isolated testing with synthetic data. The [v0.1.1 release](https://github.com/opensoft/openPractice-code/releases/tag/v0.1.1)
 remains the production baseline. Public signup, outbound email and live claims
 remain disabled there. This pin update does not deploy or publish a release.
@@ -15,7 +15,7 @@ clinician from the selected practice and an `Idempotency-Key`. If a reply is
 lost, check the original day before refreshing or signing out. **Retry original
 booking** in the same signed-in tab resends the original request and key,
 even after edits. After a reload, check the schedule before booking again.
-See the [booking contract](spec/specs/002-patient-registry/contracts/registry-api.md#retry-a-booking).
+See the [booking contract](https://github.com/opensoft/openPractice-spec/blob/6ec2ed171d51e2d59a2f3d7f6bc8bdc957c7e9b9/specs/002-patient-registry/contracts/registry-api.md#retry-a-booking).
 
 ## Product boundary
 
