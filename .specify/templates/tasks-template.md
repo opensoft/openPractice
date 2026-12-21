@@ -9,7 +9,10 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Per Constitution Principle III (Test-First Development, NON-NEGOTIABLE), tests are MANDATORY for all production code - keep them in every generated task list and write them before implementation.
+**Tests** are mandatory for all production code under Constitution Principle III.
+Include test tasks for every implementation. Before writing production code,
+write the tests, record their approval and confirm that they fail as expected.
+Keep the test revision, dated approval and failing and passing results.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -61,6 +64,9 @@ description: "Task list template for feature implementation"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
+Before foundational implementation, add test tasks for each production change.
+Record approval and the expected failing result before starting the corresponding work.
+
 Examples of foundational tasks (adjust based on your project):
 
 - [ ] T004 Setup database schema and migrations framework
@@ -80,9 +86,9 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (MANDATORY - write FIRST, verify they FAIL) ⚠️
+### Tests for User Story 1 (MANDATORY - write, approve and verify failure first) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE: Write these tests, obtain approval and confirm failure before implementation.**
 
 - [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
@@ -106,7 +112,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (MANDATORY - write FIRST, verify they FAIL) ⚠️
+### Tests for User Story 2 (MANDATORY - write, approve and verify failure first) ⚠️
 
 - [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
@@ -128,7 +134,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (MANDATORY - write FIRST, verify they FAIL) ⚠️
+### Tests for User Story 3 (MANDATORY - write, approve and verify failure first) ⚠️
 
 - [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
@@ -152,9 +158,10 @@ Examples of foundational tasks (adjust based on your project):
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
+- [ ] TXXX [P] Write regression tests in tests/unit/ for upcoming changes
+- [ ] TXXX Record approval and the expected failures before production changes
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests in tests/unit/
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
@@ -179,7 +186,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Tests for production code MUST be written, approved and confirmed to fail before implementation.
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -187,11 +194,13 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Parallel Opportunities
 
+For each production change, record test approval and observe the expected failure before starting implementation, even for parallel tasks.
+
 - All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
+- Foundational tasks marked [P] can run in parallel once each task meets its prerequisites
 - Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
 - All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
+- Models marked [P] can run in parallel after their tests are approved and fail as expected
 - Different user stories can be worked on in parallel by different team members
 
 ---
@@ -203,6 +212,7 @@ Examples of foundational tasks (adjust based on your project):
 Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
 Task: "Integration test for [user journey] in tests/integration/test_[name].py"
 
+# Confirm test approval and the expected failures before model implementation.
 # Launch all models for User Story 1 together:
 Task: "Create [Entity1] model in src/models/[entity1].py"
 Task: "Create [Entity2] model in src/models/[entity2].py"
@@ -246,7 +256,7 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- Record test approval and the expected failure before implementing.
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
