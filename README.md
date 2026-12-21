@@ -5,17 +5,25 @@ scheduling, billing, and revenue-cycle platform.
 
 ## Status
 
-This assembly pins the [v0.2.0 Practice MVP candidate](https://github.com/opensoft/openPractice-spec/blob/6ec2ed171d51e2d59a2f3d7f6bc8bdc957c7e9b9/releases/v0.2.0.md)
-for isolated testing with synthetic data. The [v0.1.1 release](https://github.com/opensoft/openPractice-code/releases/tag/v0.1.1)
-remains the production baseline. Public signup, outbound email and live claims
-remain disabled there. This pin update does not deploy or publish a release.
+This branch assembles the **v0.3.0 portal source candidate** for isolated
+testing with fictional data. It combines one login and family registration,
+group scheduling and facility rounds, and practice planning. Keep the
+v0.2.1 stabilization revisions and their release decision separate.
+
+From `code/` with the test dependencies installed, run
+`python3 -I -B scripts/verify_portal_release.py` and compare the JSON with
+[the eleven source results](spec/releases/v0.3.0-evidence.md). See the
+[walkthrough](code/apps/rounds_lab/README.md) and
+[installed checks and recovery](spec/specs/006-practice-web-portals/release-handoff.md).
+The source profile uses simulated authority and in-memory scheduling.
+No deployment, live exchange, billing activation or publication is authorized.
 
 Update the staff workspace and booking API together. New bookings require a
 clinician from the selected practice and an `Idempotency-Key`. If a reply is
 lost, check the original day before refreshing or signing out. **Retry original
 booking** in the same signed-in tab resends the original request and key,
 even after edits. After a reload, check the schedule before booking again.
-See the [booking contract](https://github.com/opensoft/openPractice-spec/blob/6ec2ed171d51e2d59a2f3d7f6bc8bdc957c7e9b9/specs/002-patient-registry/contracts/registry-api.md#retry-a-booking).
+See the [booking contract](spec/specs/002-patient-registry/contracts/registry-api.md#retry-a-booking).
 
 ## Product boundary
 
