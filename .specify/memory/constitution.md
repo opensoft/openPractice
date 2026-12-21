@@ -1,38 +1,27 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: (none — initial adoption from template) → 1.0.0
+Version change: 1.0.0 → 2.0.0
+A major amendment changes how one historical test-first evidence gap can be resolved.
+This version applies to the constitution only.
 
-Modified principles: n/a (initial adoption)
+Modified principle: III. Test-First Development (NON-NEGOTIABLE), title unchanged.
+Added section: One historical evidence decision for Test 16.
+Updated section: Development Workflow & Quality Gates, gates 2 and 3.
+Removed sections: none.
+Compliance review: Principles I and II and the HIPAA safeguards they require are
+preserved. The amendment grants no authority to use real data or live services.
 
-Added principles:
-  - I. HIPAA Compliance by Design (NON-NEGOTIABLE)
-  - II. Security Review Gate for PHI and Financial Flows
-  - III. Test-First Development (NON-NEGOTIABLE)
-  - IV. Clinical Boundary & Original Implementation
-  - V. Versioned Integration Contracts Only
-  - VI. Deployment Portability
-
-Added sections:
-  - Technology Stack Constraints
-  - Development Workflow & Quality Gates
-  - Governance
-
-Removed sections: none (all template placeholders resolved)
-
-Templates status:
-  - .specify/templates/plan-template.md        ✅ reviewed — Constitution Check
-    section intentionally stays generic; gates are derived per feature from
-    this file at plan time.
-  - .specify/templates/spec-template.md        ✅ reviewed — technology-agnostic;
-    no conflicts with principles.
-  - .specify/templates/tasks-template.md       ✅ updated — test tasks changed
-    from OPTIONAL to MANDATORY to comply with Principle III.
-  - .specify/templates/checklist-template.md   ✅ reviewed — generic, no
-    constitution references requiring updates.
-  - .specify/templates/commands/               ✅ not present in this repo; skipped.
-
-Follow-up TODOs: none deferred.
+Template review:
+  - .specify/templates/tasks-template.md ✅ updated to require approval and proof of
+    failure before implementation and clarify the order of foundational and parallel tasks.
+  - .specify/templates/plan-template.md ✅ unchanged. Its Constitution Check and
+    Complexity Tracking table already support recording the decision.
+  - .specify/templates/spec-template.md ✅ unchanged. No new product requirements.
+  - .specify/templates/checklist-template.md ✅ unchanged. Generic checklist.
+  - .specify/templates/constitution-template.md ✅ unchanged. No new default rule.
+  - .specify/templates/commands/ is absent.
+README and agent guidance do not require changes. No deferred placeholders.
 -->
 
 # openPractice Constitution
@@ -101,6 +90,61 @@ Additional mandatory testing requirements:
 regression can misbill patients, deny claims, or corrupt financial records.
 Test-first discipline is the cheapest reliable defense, and uniform enforcement
 avoids judgment calls about which code "matters enough."
+
+#### One historical evidence decision for Test 16
+
+Only after the repository owner ratifies this amendment by merge, the owner MAY
+accept alternative evidence once for item 2.2 of `add-mvp-patient-portal` (T028).
+This applies only to the isolated synthetic MVP and only to the portal changes
+already present in this exact pair of review commits.
+
+| Repository | Review commit |
+| --- | --- |
+| openPractice-code #113 | `f395e37c37b36f04a361a4382d242acbfbf358e4` |
+| openPractice-spec #183 | `5328e99fda3b05cabc70125c10af72297933961a` |
+
+The gap concerns missing records of approval or the initial failing run before
+implementation. A later rerun cannot establish that sequence. This decision
+cannot excuse omitted tests, a known departure from test-first development,
+a failing check or an unresolved security finding within the synthetic scope.
+
+The owner MUST document the decision in a separately reviewed, dated addendum
+to the feature plan. Include the plan template's Complexity Tracking table
+with the justification and rejected alternatives. The addendum serves as the
+planning record for gate 2. Identify it by immutable revision and cite it in
+the OpenSpec checklist. These evidence records refer to both review commits
+without amending them or extending this decision to any new work.
+
+The addendum MUST cover all of the following.
+
+1. Identify the affected changes and tests, preserve available original records
+   and list exactly which approvals or initial failing runs remain unverified.
+2. Document retrospective regression checks with the test revisions, earlier
+   and corrected implementations and observed results. For each affected
+   requirement, show the expected failure on the earlier implementation and
+   a pass on the candidate. If that comparison is inconclusive, document why
+   and provide equivalent negative and positive controls. Leave unresolved
+   cases open. Distinguish reproduced failures from original runs.
+3. Record independent technical and security reviews of the pair, named reviewers,
+   findings and their disposition. Verify all safeguards in Principles I and II,
+   including the updated risk analysis, authorization, payment confirmation,
+   financial integrity, audit and log hygiene.
+4. Link a successful protected CI run with independent approval that verifies
+   both exact commits. Retain the synthetic fixtures' scope and test results.
+5. Record the owner's explicit acceptance of the listed evidence gaps and
+   remaining limitations for this pair. Label the decision as alternative
+   evidence. PR approval, CI success or conditional acceptance alone cannot
+   complete item 2.2.
+
+Keep item 2.2 open until all conditions are met. All other quality gates,
+including the mandatory tests above, still apply. Every later change follows
+the ordinary test-first rule, including fixes, conflict resolutions and new
+work on either branch. A different pair cannot use this provision.
+
+This decision authorizes no merge, deployment, publication or live processing.
+Item 3.4 and T028 still require release-owner disposition, verification of both
+merged components and their reviewed assembly pins, and integrated synthetic
+checks on those pins. The decision creates no precedent for other work.
 
 ### IV. Clinical Boundary & Original Implementation
 
@@ -196,9 +240,11 @@ Quality gates applied per feature:
    PHI-handling features identify their Principle I safeguard plan explicitly.
 2. **Planning gate**: Implementation plan passes the Constitution Check derived
    from this file; violations require recorded justification in the plan's
-   Complexity Tracking table.
+   Complexity Tracking table. For the Test 16 decision only, use the separate
+   plan addendum specified in Principle III.
 3. **Test-first gate**: Tests exist, were written first, and failed before
-   implementation (Principle III).
+   implementation (Principle III). The one historical evidence decision in
+   Principle III applies only within its stated limits.
 4. **Security gate**: Security review completed for anything touching PHI,
    money, authorizations, or credentials; risk analysis updated (Principle II).
 5. **Data gate**: No real PHI, payer credentials, financial account data,
@@ -224,4 +270,4 @@ A feature is done only when all applicable gates pass and its tests are green.
   statement that HIPAA posture (Principles I–II) is preserved or improved.
 - **Dates**: Ratified and last-amended dates use ISO 8601 (YYYY-MM-DD).
 
-**Version**: 1.0.0 | **Ratified**: 2026-08-24 | **Last Amended**: 2026-08-24
+**Version**: 2.0.0 | **Ratified**: 2026-08-24 | **Last Amended**: 2026-12-20
